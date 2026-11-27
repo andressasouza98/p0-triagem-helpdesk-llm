@@ -1,19 +1,12 @@
 # p0-triagem-helpdesk-llm
 
-[![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![Code Style](https://img.shields.io/badge/code%20style-pep8-green.svg)](https://pep8.org/)
-[![License](https://img.shields.io/badge/license-MIT-lightgrey.svg)](LICENSE)
-[![Release p0-basico](https://img.shields.io/badge/release-p0--basico-orange.svg)](https://github.com/andressasouza98/p0-triagem-helpdesk-llm/releases/tag/p0-basico)
-[![Release p0-intermediario](https://img.shields.io/badge/release-p0--intermediario-yellow.svg)](https://github.com/andressasouza98/p0-triagem-helpdesk-llm/releases/tag/p0-intermediario)
-[![Release p0-avancado](https://img.shields.io/badge/release-p0--avancado-brightgreen.svg)](https://github.com/andressasouza98/p0-triagem-helpdesk-llm/releases/tag/p0-avancado)
-
-Sistema de triagem inteligente e automação de chamados de suporte técnico de TI utilizando Grandes Modelos de Linguagem (Google Gemini API). O sistema processa descrições livres de incidentes técnicos, extraindo de forma estruturada a categoria do problema, severidade operacional, síntese executiva e recomendações preliminares de resolução.
+Sistema de triagem inteligente e automação de chamados de suporte técnico de TI utilizando Grandes Modelos de Linguagem (**Google Gemini API**). O sistema processa descrições livres de incidentes técnicos, extraindo de forma estruturada a categoria do problema, severidade operacional, síntese executiva e recomendações preliminares de resolução.
 
 ---
 
 ## 🎯 Frase-Problema e Público-Alvo
 
-* **Frase-Problema:** Relatos de incidentes em centrais de suporte chegam com redação heterogénea, ambígua ou prolixa, provocando atrasos na classificação manual, roteamento erróneo de chamados e estouro de SLAs operacionais.
+* **Frase-Problema:** Relatos de incidentes em centrais de suporte chegam com redação heterogênea, ambígua ou prolixa, provocando atrasos na classificação manual, roteamento errôneo de chamados e estouro de SLAs operacionais.
 * **Público-Alvo:**
   * Equipes de suporte técnico N1 e N2 (Service Desk / Helpdesk).
   * Gestores de operações de TI focados na triagem primária ágil.
@@ -39,12 +32,12 @@ Sistema de triagem inteligente e automação de chamados de suporte técnico de 
 * Recepção de relatos textuais livres via interface interativa de linha de comando (CLI).
 * Integração direta e parametrizada com o endpoint REST da API Google Gemini (`gemini-3.5-flash-lite`).
 * Extração padronizada de quatro entidades obrigatórias: **Categoria**, **Severidade Sugerida**, **Síntese da Falha** e **Ação Recomendada**.
-* Observabilidade técnica segura (logging em `logs/app.log`) sem persistência de dados sensíveis ou pessoais (Conformidade com a LGPD).
-* Testes unitários determinísticos cobrindo cenários de sucesso, erro de autenticação (HTTP 401) e timeout de rede sem chamadas externas.
+* Observabilidade técnica segura (logging em `logs/app.log`) sem persistência de dados sensíveis ou pessoais (**Conformidade com a LGPD**).
+* Testes unitários determinísticos cobrindo cenários de sucesso, erro de autenticação (`HTTP 401`) e timeout de rede sem chamadas externas.
 
 ### O que não está no escopo
 
-* Persistência de tickets em banco de dados relacional ou noSQL.
+* Persistência de tickets em banco de dados relacional ou NoSQL.
 * Roteamento e criação automatizada de chamados em plataformas de Service Desk (ex.: Jira Service Management, ServiceNow, Zendesk).
 * Aplicação automatizada de scripts de correção no sistema operacional do usuário final.
 * Recuperação de informações sobre bases documentais internas proprietárias (RAG - *Retrieval-Augmented Generation*).
@@ -59,7 +52,8 @@ O projeto adota uma divisão modular que isola a interface de usuário, as regra
 p0-triagem-helpdesk-llm/
 │
 ├── logs/                      # Armazenamento de logs gerados em tempo de execução
-│   └── app.log                # Registro técnico operacional em conformidade com LGPD
+│   ├── .gitkeep               # Mantém o diretório versionado no Git
+│   └── app.log                # Registro técnico operacional em conformidade com LGPD (ignorado no Git)
 │
 ├── src/                       # Módulos principais da aplicação
 │   ├── __init__.py            # Inicializador de pacote Python
@@ -75,6 +69,7 @@ p0-triagem-helpdesk-llm/
 ├── .gitignore                 # Arquivos e pastas excluídos do controle de versão
 ├── pytest.ini                 # Configuração do executor de testes pytest (pythonpath e logs)
 ├── README.md                  # Documentação completa de engenharia e reprodução
+├── RELATORIO_EXECUCAO.md      # Evidências de execução, testes e transparência de IA
 └── requirements.txt           # Dependências externas do projeto com versões fixadas
 ```
 
@@ -86,9 +81,7 @@ p0-triagem-helpdesk-llm/
 
 * Interpretador **Python 3.10+** instalado (validado na versão Python 3.12.3).
 * Gerenciador de versão **Git** configurado.
-* Chave de API ativa do **Google AI Studio** ([Obtenha sua chave aqui](https://aistudio.google.com/)).
-
----
+* Chave de API ativa do [Google AI Studio](https://aistudio.google.com/).
 
 ### 1. Clonagem do Repositório
 
@@ -97,40 +90,34 @@ git clone [https://github.com/andressasouza98/p0-triagem-helpdesk-llm.git](https
 cd p0-triagem-helpdesk-llm
 ```
 
----
-
 ### 2. Criação e Ativação do Ambiente Virtual (`.venv`)
 
-* **No Windows (Git Bash):**
+**No Windows (Git Bash):**
 
-  ```bash
-  python -m venv .venv
-  source .venv/Scripts/activate
-  ```
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+```
 
-* **No Windows (PowerShell):**
+**No Windows (PowerShell):**
 
-  ```powershell
-  python -m venv .venv
-  .\.venv\Scripts\Activate.ps1
-  ```
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-* **No Linux / macOS (Bash ou Zsh):**
+**No Linux / macOS (Bash ou Zsh):**
 
-  ```bash
-  python3 -m venv .venv
-  source .venv/bin/activate
-  ```
-
----
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
 ### 3. Instalação das Dependências
 
 ```bash
 pip install -r requirements.txt
 ```
-
----
 
 ### 4. Configuração das Variáveis de Ambiente
 
@@ -164,7 +151,7 @@ LLM_TIMEOUT=30
 
 | Variável | Descrição Técnica | Valor Padrão |
 | :--- | :--- | :--- |
-| `LLM_API_KEY` | Chave de autenticação gerada no Google AI Studio. | `Obrigatória` |
+| `LLM_API_KEY` | Chave de autenticação gerada no Google AI Studio. | **Obrigatória** |
 | `LLM_MODEL_NAME` | Identificador do modelo de linguagem utilizado. | `gemini-3.5-flash-lite` |
 | `LLM_API_VERSION` | Versão da API REST do Google Generative Language. | `v1beta` |
 | `LLM_MAX_TOKENS` | Limite máximo de tokens gerados na resposta. | `500` |
@@ -210,8 +197,6 @@ Verificar a conexão física dos cabos de energia e USB/rede, checar o status da
 ==================================================
 ```
 
----
-
 ### Execução da Suíte de Testes Offline
 
 A suíte de testes unitários foi construída utilizando `pytest` e `requests-mock`, garantindo validação determinística sem requisições reais de rede e sem consumir saldo da API:
@@ -237,13 +222,13 @@ tests/test_client.py::test_timeout_conexao PASSED                        [100%]
 O sistema implementa rastreabilidade técnica estruturada sem violar a privacidade dos dados:
 
 * **Arquivo gerado:** `logs/app.log` (pasta e arquivo criados via `pathlib.Path`).
-* **Dados gravados:** Exclusivamente metadados técnicos operacionais (*timestamp ISO 8601 em UTC, código de status HTTP, latência da chamada em ms, total de caracteres do prompt, modelo utilizado e finish_reason*).
+* **Dados gravados:** Exclusivamente metadados técnicos operacionais (timestamp ISO 8601 em UTC, código de status HTTP, latência da chamada em ms, total de caracteres do prompt, modelo utilizado e `finish_reason`).
 * **Proteção à Privacidade (LGPD):** Nenhum dado pessoal, nome de usuário, endereço IP corporativo, chave de API ou texto original do relato é gravado no disco.
 
 **Exemplo de linha de log gerada:**
 
 ```text
-2026-11-09T18:58:18Z | INFO | status=200 | latency_ms=1899ms | prompt_chars=1144 | model=gemini-3.5-flash-lite | finish_reason=STOP
+2026-11-27T12:56:29Z | INFO | status=200 | latency_ms=2020ms | prompt_chars=1400 | model=gemini-3.5-flash-lite | finish_reason=STOP
 ```
 
 ---
@@ -251,7 +236,7 @@ O sistema implementa rastreabilidade técnica estruturada sem violar a privacida
 ## ⚠️ Limitações Conhecidas do Modelo
 
 1. **Dependência de Conectividade:** A execução requer conexão estável com a internet para alcançar os servidores da Google Generative Language API.
-2. **Quotas de Rate Limit:** O uso em planos gratuitos está sujeito a limites de requisições por minuto (RPM) e dia (RPD), podendo gerar erros HTTP 429 em chamadas consecutivas.
+2. **Quotas de Rate Limit:** O uso em planos gratuitos está sujeito a limites de requisições por minuto (RPM) e dia (RPD), podendo gerar erros `HTTP 429` em chamadas consecutivas.
 3. **Stateless (Sem Memória de Conversação):** O modelo processa cada incidente de forma isolada, não mantendo contexto acumulado entre diferentes execuções.
 4. **Alucinação Residual em Cenários Específicos:** Na ausência de manuais proprietários indexados por RAG, o modelo utiliza conhecimento geral pré-treinado, podendo sugerir procedimentos que não correspondam à infraestrutura particular da organização.
 
@@ -259,4 +244,4 @@ O sistema implementa rastreabilidade técnica estruturada sem violar a privacida
 
 ## 📺 Vídeo de Demonstração
 
-* **Link da Apresentação Técnica:** `[INSERIR_LINK_DO_VIDEO_AQUI]`
+* **Link da Apresentação Técnica:** [Assista à demonstração no YouTube](https://youtu.be/lUmSNE5DwIU)
