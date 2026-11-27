@@ -1,5 +1,12 @@
 # p0-triagem-helpdesk-llm
 
+![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
+![Code Style](https://img.shields.io/badge/code%20style-pep8-orange.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+[![Release Básico](https://img.shields.io/badge/release-p0--basico-red.svg)](https://github.com/andressasouza98/p0-triagem-helpdesk-llm/releases/tag/p0-basico)
+[![Release Intermediário](https://img.shields.io/badge/release-p0--intermediario-yellow.svg)](https://github.com/andressasouza98/p0-triagem-helpdesk-llm/releases/tag/p0-intermediario)
+[![Release Avançado](https://img.shields.io/badge/release-p0--avancado-brightgreen.svg)](https://github.com/andressasouza98/p0-triagem-helpdesk-llm/releases/tag/p0-avancado)
+
 Sistema de triagem inteligente e automação de chamados de suporte técnico de TI utilizando Grandes Modelos de Linguagem (**Google Gemini API**). O sistema processa descrições livres de incidentes técnicos, extraindo de forma estruturada a categoria do problema, severidade operacional, síntese executiva e recomendações preliminares de resolução.
 
 ---
