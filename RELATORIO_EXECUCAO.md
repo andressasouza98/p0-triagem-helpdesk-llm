@@ -3,7 +3,8 @@
 **Projeto:** `p0-triagem-helpdesk-llm`  
 **Autora:** Andressa Alves de Souza  
 **Data:** 27 de Novembro de 2026  
-**Repositório:** <https://github.com/andressasouza98/p0-triagem-helpdesk-llm>
+**Repositório:** <https://github.com/andressasouza98/p0-triagem-helpdesk-llm>  
+**Vídeo de Demonstração:** <https://youtu.be/lUmSNE5DwIU>
 
 ---
 
